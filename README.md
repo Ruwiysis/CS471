@@ -31,5 +31,15 @@ Open http://127.0.0.1:5000
 
 The database file (notes.db) is created automatically the first time an app runs.
 
+## Security log
+The secure app writes events (logins, failed logins, denied access, note create/delete) to secure/security.log.
+Passwords and note content are never logged.
+
+## Run the tests (secure version)
+cd secure
+python test_access.py       (access control and logging)
+python test_validation.py   (input validation, SQL injection, password hash)
+These tests delete and recreate notes.db and security.log in the secure folder, so run them before taking screenshots of your own data.
+
 ## Warning
 The vulnerable folder is intentionally insecure. Run it only on your own computer.
